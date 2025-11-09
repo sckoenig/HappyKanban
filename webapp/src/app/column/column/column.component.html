@@ -1,0 +1,31 @@
+<div [ngClass]="{collapsed: collapsed}" class="columnFrame">
+  <div class="controlRow fullWidth">
+    <span class="title oneLine floatLeft hideOnCollapseTitle">{{data.title}}</span>
+    <span *ngIf="boardAccessService.ownRole.role != 'VIEWER'" class="floatRight">
+      <div mat-ripple tabindex="0" role="button" (click)="addCard()"
+           (keyup.enter)="addCard()" class="hoverBut hideOnCollapse">
+        <img alt="create new" src="../../../assets/plus.svg">
+      </div>
+      <div *ngIf="boardAccessService.ownRole.role == 'ADMIN'" mat-ripple tabindex="0" role="button" (click)="editRequest()"
+           (keyup.enter)="editRequest()" class="hoverBut hideOnCollapse">
+        <img alt="edit" src="../../../assets/editPen.svg">
+      </div>
+      <div mat-ripple tabindex="0" role="button" (click)="collapseRequest()"
+           (keyup.enter)="collapseRequest()" class="hoverBut collapseBut">
+        <img alt="collapse" aria-expanded="true" src="../../../assets/collapse.svg">
+      </div>
+    </span>
+  </div>
+  <div class="cardPanelFrame noScrollBarVisible" [ngStyle]="{overflow: inToggleCollapseAnimation? 'hidden': 'visible'}" [ngClass]="{displayNone:useDisplayNone}">
+    <div class="cardDropTarget" (cdkDropListDropped)="moveCard($event)" cdkDropList [cdkDropListDisabled]="!moveCardsPredicate"
+         [cdkDropListEnterPredicate]="anotherCol.bind(this)" [cdkDropListData]="dropTarget">
+    </div>
+    <div class="cardPanel" cdkDropList [cdkDropListDisabled]="!moveCardsPredicate()" cdkDropListSortingDisabled
+         [cdkDropListEnterPredicate]="noReturnPredicate" [cdkDropListData]="cards">
+      <app-card cdkDropList cdkDrag *ngFor="let card of cards;trackBy:trackCards" [data]="card"  [cdkDragData]="card"></app-card>
+    </div>
+  </div>
+  <div>
+    <span class="title oneLine floatLeft verticalTitle">{{data.title}}</span>
+  </div>
+</div>

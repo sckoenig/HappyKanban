@@ -1,0 +1,81 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="contentRow" [formGroup]="formGroup">
+    <mat-form-field class="fullWidth block" appearance="outline">
+      <mat-label i18n>Keyword in title</mat-label>
+      <input maxlength="255" i18n-placeholder placeholder="Enter a keyword&hellip;" formControlName="keyword" matInput>
+    </mat-form-field>
+    <mat-form-field class="marginForMatError fullWidth block" appearance="outline">
+      <mat-label i18n>Labels</mat-label>
+      <mat-chip-list #LabelChipList aria-label="Label filter">
+        <mat-chip class="label" [ngStyle]="{backgroundColor: label.color, color:label.textColor}"
+          *ngFor="let label of selectedLabelsController.value"
+          (removed)="removeLabelChip(label)">
+          {{label.name}}
+          <button matChipRemove>
+            <mat-icon [ngStyle]="{color: label.textColor}">cancel</mat-icon>
+          </button>
+        </mat-chip>
+        <input
+          placeholder="Enter labels&hellip;"
+          #labelFilterInput
+          [formControl]="labelsInputController"
+          [matAutocomplete]="labelAuto"
+          [matChipInputFor]="LabelChipList"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="addLabelByName($event)">
+      </mat-chip-list>
+      <mat-autocomplete autoActiveFirstOption #labelAuto="matAutocomplete" (optionSelected)="labelFromAutoCompleteSelected($event)">
+        <mat-option *ngFor="let label of autoCompleteLabels | async" [value]="label">
+          <div class="labelIcon" [ngStyle]="{background: label.color}"></div> {{label.name}}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-form-field class="marginForMatError fullWidth block" appearance="outline">
+      <mat-label i18n>Assignees</mat-label>
+      <mat-chip-list #assigneeChipList aria-label="Assignee filter">
+        <mat-chip class="accountChip" *ngFor="let assignee of selectedAssigneeController.value"
+                  (removed)="removeAssigneeChip(assignee)">
+          <div *ngIf="assignee != -1" class="centerInRow">
+            <img class="profilePictureInDropDown " [src]="assignee.profilePicture" alt="profilePicture">
+            {{ assignee.name }}
+            {{ assignee.surname }}
+          </div>
+          <span *ngIf="assignee == -1">Unassigned</span>
+          <button matChipRemove>
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip>
+        <input
+          placeholder="Enter assignees&hellip;"
+          #assigneeFilterInput
+          [formControl]="assigneeInputController"
+          [matAutocomplete]="assigneeAuto"
+          [matChipInputFor]="assigneeChipList"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="addAssigneeByName($event)">
+      </mat-chip-list>
+      <mat-autocomplete autoActiveFirstOption #assigneeAuto="matAutocomplete" (optionSelected)="assigneeFromAutoCompleteSelected($event)">
+        <mat-option *ngIf="!selectedAssigneeController.value.includes(-1) &&
+        'Unassigned'.includes(assigneeInputController.value)" [value]="-1">Unassigned</mat-option>
+        <mat-option *ngFor="let assignee of autoCompleteAssigneeList | async" [value]="assignee">
+          <div class="centerInRow">
+            <img class="profilePictureInDropDown " [src]="assignee.profilePicture" alt="profilePicture">
+            {{ assignee.name }}
+            {{ assignee.surname }}
+          </div>
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+  </div>
+  <div class="actionButRow">
+    <div class="rightElements">
+      <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+              [mat-dialog-close]="false" mat-stroked-button>cancel
+      </button>
+      <button [disabled]="!formGroup.valid" class="primaryButtonStyle dialogBut actionBut" color="primary"
+              (click)="filter()" mat-flat-button>filter
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,36 @@
+@import "src/floating-viewport";
+
+.iconBlock {
+  display: flex;
+  flex-direction: row;
+  align-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1% 10%;
+}
+
+.text {
+  text-align: center;
+}
+
+H1 {
+  text-align: center;
+  color: #ABB582;
+  font-family: "Klee One", serif;
+}
+
+img{
+  width:64px;
+  padding-right: 20px;
+}
+
+
+a{
+  color: #000000;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+p{
+  padding-top: 10px;
+}

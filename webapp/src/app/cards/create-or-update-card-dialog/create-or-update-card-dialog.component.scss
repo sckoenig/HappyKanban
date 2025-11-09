@@ -1,0 +1,64 @@
+@import 'src/dialog-styles';
+@import "src/label-style";
+
+.frame {
+  .innerFrame {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .input {
+    width: 523px;
+    padding-right: 8px;
+    color: black;
+    display: block;
+
+    .titleInput {
+      font-weight: bold;
+      font-size: large;
+    }
+  }
+
+  .dropDown {
+    float: right;
+    margin-top: 7px;
+  }
+
+  .assigneeDropDown{
+    margin-left: 60px;
+  }
+
+
+  .actionButRow {
+    padding-right: 8px;
+    margin-top: 45px;
+  }
+
+  .descriptionField {
+    min-width: 523px;
+  }
+
+  .descriptionTextArea {
+    height: 100px;
+    resize: none;
+  }
+
+  .numericPropertyInput {
+    width: 108px;
+    height: 26px;
+    display: inline-block;
+  }
+
+  .numericPropertyInput:not(:first-child) {
+    margin-left: 26px;
+  }
+
+  .dropDownRow {
+    margin-left: 10px;
+    margin-top: 26px;
+    margin-right: 8px;
+  }
+  .labelDropdown {
+    width: 100%;
+  }
+}

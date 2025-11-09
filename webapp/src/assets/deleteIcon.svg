@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   height="64"
+   width="64"
+   version="1.1"
+   id="svg19"
+   sodipodi:docname="deleteIcon.svg"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs23" />
+  <sodipodi:namedview
+     id="namedview21"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     showgrid="false"
+     inkscape:zoom="4.2083333"
+     inkscape:cx="-14.613861"
+     inkscape:cy="10.217822"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg19" />
+  <path
+     fill="#969696"
+     d="m 20.660167,53.623888 h 22.679666 q 0.703852,0 1.290395,-0.586543 0.586543,-0.586543 0.586543,-1.290394 V 19.447977 H 18.783229 v 32.298974 q 0,0.703851 0.586543,1.290394 0.586543,0.586543 1.290395,0.586543 z M 14.325501,13.426134 v -2.346172 h 7.507752 l 3.206435,-3.1282294 h 13.920623 l 3.206436,3.1282294 h 7.507752 v 2.346172 z m 6.334666,42.622133 q -1.798733,0 -3.050025,-1.251292 Q 16.35885,53.545683 16.35885,51.746951 V 17.101804 h 31.282299 v 34.645147 q 0,1.798732 -1.251292,3.050024 -1.251292,1.251292 -3.050024,1.251292 z m -1.876938,-2.424379 h 26.433542 q 0,0 -0.586543,0 -0.586543,0 -1.290395,0 H 20.660167 q -0.703852,0 -1.290395,0 -0.586543,0 -0.586543,0 z"
+     id="path17"
+     style="stroke-width:1.56411" />
+</svg>

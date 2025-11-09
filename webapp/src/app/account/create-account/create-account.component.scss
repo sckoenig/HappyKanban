@@ -1,0 +1,56 @@
+@use 'src/styles' as mainStyle;
+@import "src/app/account/login/login.component";
+
+.profileImageRow{
+  align-content: center;
+  margin-bottom: 14px;
+}
+.imageBut{
+  margin-left: 4px;
+  color: mainStyle.$textColor;
+}
+
+.removeImageButton{
+  position:absolute;
+  top: 0;
+  display: none;
+  @include mainStyle.userImgSize;
+  cursor: pointer;
+  color: white;
+  font-size:x-large;
+  background-color:rgba(0,0,0,0.5);
+}
+.frame{
+  position:relative;
+}
+
+.frame:hover .removeImageButton{
+  display: block
+}
+
+.title{
+  color: mainStyle.$textColor;
+  width: 100%;
+  text-align: center;
+  font-size: x-large;
+}
+
+@media screen and (max-width: 1800px) {
+  .marginForMatError{
+    margin-bottom:8px
+  }
+}
+
+@media screen and (max-height: 850px) {
+  .viewport {
+    top:0;
+    bottom:2em;
+  }
+  app-app-footer{
+    top:unset;
+    bottom: 0;
+  }
+}
+
+
+

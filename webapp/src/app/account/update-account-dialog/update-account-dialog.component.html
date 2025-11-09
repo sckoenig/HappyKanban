@@ -1,0 +1,68 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="Settings" src="../../../assets/settingsIcon.svg">
+    <span class="title">Profile</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="../../../assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="contentRow">
+    <div class="avatarCol">
+      <div class="imageFrame">
+        <img alt="Profile image" [src]="profileImage64 || previewImage" class="userImg">
+        <button *ngIf="profileImage64" type="button" (click)="removeProfileImage()" mat-ripple class="removeImageButton">X</button>
+      </div>
+      <button tabindex="-1" mat-button (click)="fileInput.click()">
+        Change profile picture
+      </button>
+      <input
+        style="display: none"
+        type="file" accept=".png,.jpg,.jpeg," (change)="handleImageUpload($event)"
+        #fileInput>
+    </div>
+    <div class="inputCol" [formGroup]="userInfoForm">
+      <mat-form-field class="fullWidth block" appearance="outline">
+        <mat-label i18n>Current password</mat-label>
+        <input autocomplete="password" required="true" type="password" [formControl]="password" matInput>
+        <mat-error *ngIf="!password?.hasError('initialAsFalse') && password?.hasError('required')" i18n>This field is required</mat-error>
+        <mat-error *ngIf="password?.hasError('initialAsFalse')" i18n>Password was wrong</mat-error>
+      </mat-form-field>
+      <mat-form-field class="fullWidth block" appearance="outline">
+        <mat-label i18n>Name</mat-label>
+        <input autocomplete="given-name" required="true" type="text" name="fname" [formControl]="name" matInput>
+        <mat-error *ngIf="name?.hasError('required')" i18n>This field is required</mat-error>
+        <mat-error *ngIf="name?.hasError('maxlength')" i18n>Cannot exceed 255 characters</mat-error>
+      </mat-form-field>
+      <mat-form-field class="fullWidth block"  appearance="outline">
+        <mat-label  i18n>Last Name</mat-label>
+        <input autocomplete="family-name" type="text" name="lname" [formControl]="surname" matInput>
+        <mat-error *ngIf="surname?.hasError('maxlength')" i18n>Cannot exceed 255 characters</mat-error>
+      </mat-form-field>
+      <mat-form-field class="fullWidth block" appearance="outline">
+        <mat-label i18n>E-Mail address</mat-label>
+        <input autocomplete="email" required="true" type="email" [formControl]="email" matInput>
+        <mat-error *ngIf="email?.hasError('required')" i18n>This field is required</mat-error>
+        <mat-error *ngIf="email?.hasError('email')" i18n>Not a valid email address</mat-error>
+        <mat-error *ngIf="email?.hasError('maxlength')" i18n>Cannot exceed 255 characters</mat-error>
+      </mat-form-field>
+    </div>
+    <div>
+      <div class="centerInRow actionButRow">
+        <div [matTooltipDisabled]="userInfoForm.valid" matTooltip="please enter password to delete your account" >
+        <button [disabled]="!userInfoForm.valid"  mat-button (click)="delete()">
+          <img src="assets/deleteIcon.svg" width="28" alt="delete">
+          <span i18n class="buttonLabel">delete account</span>
+        </button>
+        </div>
+        <div class="rightElements">
+          <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+                  [mat-dialog-close]="false" mat-stroked-button>cancel
+          </button>
+          <button [disabled]="!userInfoForm.valid" class="primaryButtonStyle dialogBut actionBut" color="primary"
+                  (click)="update()" mat-flat-button>save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

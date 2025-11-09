@@ -1,0 +1,27 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="settings" src="../../../assets/settingsIcon.svg">
+    <span class="title">{{data.title}}</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="../../../assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div *ngIf="data.content" class="contentRow">{{data.content}}</div>
+  <div class="inputRow">
+    <mat-form-field class="input" appearance="outline">
+      <mat-label>{{data.label}}</mat-label>
+      <input *ngIf="!data.placeholder" [maxlength]="data.maxLength" (keyup)="validateValue()" autofocus [(ngModel)]="data.value" matInput>
+      <input *ngIf="data.placeholder" [maxlength]="data.maxLength" [placeholder]="data.placeholder" autofocus (keyup)="validateValue()" [(ngModel)]="data.value" matInput>
+    </mat-form-field>
+    <ng-content select="[next-to-input]">
+
+    </ng-content>
+    <button [disabled]="!allowValue" class="primaryButtonStyle dialogBut" color="primary"
+            [mat-dialog-close]="data.value" mat-flat-button>{{data.action}}</button>
+  </div>
+  <div>
+    <ng-content select="[below-input]">
+
+    </ng-content>
+  </div>
+</div>

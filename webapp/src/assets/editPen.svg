@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.0"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   width="64px"
+   height="64px"
+   viewBox="0 0 64 64"
+   enable-background="new 0 0 64 64"
+   xml:space="preserve"
+   sodipodi:docname="editPen.svg"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs1169" /><sodipodi:namedview
+   id="namedview1167"
+   pagecolor="#ffffff"
+   bordercolor="#666666"
+   borderopacity="1.0"
+   inkscape:pageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   showgrid="false"
+   inkscape:snap-center="false"
+   inkscape:snap-object-midpoints="false"
+   inkscape:zoom="4.5906698"
+   inkscape:cx="-32.67497"
+   inkscape:cy="39.863464"
+   inkscape:window-width="1920"
+   inkscape:window-height="1017"
+   inkscape:window-x="-8"
+   inkscape:window-y="-8"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="Layer_1" />
+
+
+
+
+<g
+   id="g1248"
+   transform="translate(4.8025191,-4.8025189)"><g
+     id="g1156"
+     transform="matrix(0.84833137,0,0,0.84833137,-0.03287577,9.7396679)">
+	<line
+   fill="none"
+   stroke="#808080"
+   stroke-width="2"
+   stroke-miterlimit="10"
+   x1="20"
+   y1="54"
+   x2="10"
+   y2="44"
+   id="line1154" />
+</g><polygon
+     fill="none"
+     stroke="#808080"
+     stroke-width="2"
+     stroke-miterlimit="10"
+     points="53,1 10,44 1,62 2,63 20,54 63,11 "
+     id="polygon1158"
+     transform="matrix(0.84833137,0,0,0.84833137,-0.03287577,9.7396679)" /><line
+     fill="none"
+     stroke="#808080"
+     stroke-width="1.69666"
+     stroke-miterlimit="10"
+     x1="45.77702"
+     y1="26.706295"
+     x2="37.293705"
+     y2="18.222982"
+     id="line1160" /><line
+     fill="none"
+     stroke="#808080"
+     stroke-width="1.69666"
+     stroke-miterlimit="10"
+     x1="49.170345"
+     y1="23.312969"
+     x2="40.687031"
+     y2="14.829656"
+     id="line1162" /><polyline
+     fill="none"
+     stroke="#808080"
+     stroke-width="2"
+     stroke-miterlimit="10"
+     points="5,54 9,55 10,59 "
+     id="polyline1164"
+     transform="matrix(0.84833137,0,0,0.84833137,-0.03287577,9.7396679)" /></g>
+</svg>

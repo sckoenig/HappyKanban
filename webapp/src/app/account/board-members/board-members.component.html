@@ -1,0 +1,62 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame memberDialog">
+  <div class="centerInRow">
+    <img class="icon" alt="members" src="assets/MemberIcon.svg">
+    <span class="title" i18n>Board Members</span>
+    <div class="hoverButOnWhite close" autofocus="autofocus" tabindex="0" (keyup.enter)="close()" [mat-dialog-close]="undefined"
+         mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="innerFrame">
+    <table>
+      <tr>
+        <th class="imageCol" i18n>Member</th>
+        <th class="nameCol"></th>
+        <th class="roleCol" i18n>Role</th>
+        <th *ngIf="memberService.ownRole.role == 'ADMIN'" class="accessCol">
+          <button tabindex="0" mat-flat-button color="primary" class="primaryButtonStyle
+        dialogBut inviteBut" (click)="invite()">
+            <img alt="+" class="plusIcon" src="assets/plus_white.svg"><span class="inviteText" i18n>Invite</span>
+          </button>
+        </th>
+      </tr>
+      <tr class="lineRow">
+        <td colspan="4">
+          <hr class="line">
+        </td>
+      </tr>
+    </table>
+    <div class="memberList">
+      <table>
+        <tr class="memberRole" *ngFor="let member of memberService.members$ | async">
+          <td class="imageCol">
+            <img class="userImg" alt="profile picture" [src]="member.account.profilePicture">
+          </td>
+          <td class="nameCol">
+            <span class="name">{{member.account.name}} {{member.account.surname}}</span><br/>
+            <span class="mail">{{member.account.email}}</span>
+          </td>
+          <td *ngIf="memberService.ownRole.role == 'ADMIN'" class="roleCol">
+            <mat-form-field class="roleSelection smallHappyKanbanSelect roleSelectionSelect" appearance="outline">
+              <mat-select class="roleSelectionSelect"
+                          [disabled]="memberService.ownRole.role  != 'ADMIN' || member.account.id == currentUser?.id"
+                          (ngModelChange)="changeRole($event,member)" [ngModel]="member.role">
+                <mat-option *ngFor="let role of roleValues" [value]="role.role">
+                  {{role.text}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </td>
+          <td *ngIf="memberService.ownRole.role != 'ADMIN'" class="roleCol">
+            <div class="roleText">{{roleValuesText[member.role]}}</div>
+          </td>
+          <td *ngIf="memberService.ownRole.role == 'ADMIN'" class="accessCol">
+            <button [disabled]="member.account.id == currentUser?.id" class="primaryButtonStyle dialogBut removeBut" color="primary"
+                    mat-stroked-button (click)="remove(member)" i18n>remove
+            </button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>

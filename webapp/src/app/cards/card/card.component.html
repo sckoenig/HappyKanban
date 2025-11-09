@@ -1,0 +1,16 @@
+<div tabindex="0" (keyup.enter)="openInfo()" (click)="openInfo()" class="frame">
+  <div class="cardTitle">{{data.title}}</div>
+  <div class="cardDescription">{{data.description}}</div>
+  <div>
+    <div class="cardLabels singleLineChipList singleLineChipListOnCardWidth">
+      <mat-chip-list *ngIf="labelFromId" aria-label="Label selection" class="labelList">
+        <mat-chip tabindex="-1" class="label"
+                  [ngStyle]="{backgroundColor: labelFromId[label].color, color:labelFromId[label].textColor}"
+                  *ngFor="let label of data.assignedLabels"> {{labelFromId[label].name}} </mat-chip>
+      </mat-chip-list>
+    </div>
+      <div *ngIf="assignedAccount" class="assignedInfo"><img alt="assigned to {{assignedAccount.name}} {{assignedAccount.surname}}"
+                                     *ngIf="assignedAccount" class="userImg" [src]="assignedAccount.profilePicture">
+      </div>
+  </div>
+</div>

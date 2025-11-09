@@ -1,0 +1,121 @@
+@import 'src/dialog-styles';
+
+.innerFrame{
+  padding: 2.5vh calc(3.6vw - 8px) 0.5vh 3.6vw ;
+
+  .commentCollapsable {
+    font-size: 15px;
+    line-height: 18px;
+
+    .collapsed {
+      transform: rotate(180deg);
+    }
+  }
+
+  $commentExpandUDuration: 1s;
+  .chartFrame{
+    overflow: auto;
+    margin-bottom: 26px;
+  }
+  .headerTable{
+    th{
+      font-family: 'Abel', 'inter', serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 23px;
+      letter-spacing: 0.38999px;
+      padding-right: 55px;
+    }
+    th:last-child{
+      padding-right: 0;
+    }
+    td{
+      font-family: 'Abel', 'inter', serif;
+      font-weight: 400;
+      font-size: 30px;
+      letter-spacing: 0.38999px;
+      line-height: 38px;
+    }
+    .black{
+      color: black
+    }
+    .gray{
+      color: #00000080
+    }
+    .withPadding{
+      padding-bottom:20px
+    }
+
+    img.down{
+      transform: rotate(180deg);
+    }
+    .arrow{
+      padding-right:1px;
+      height:23px;
+    }
+  }
+
+  .chart{
+    width: 100%;
+    height: 300px;
+  }
+
+  .commentBox {
+    visibility: hidden;
+    transition: height $commentExpandUDuration, visibility $commentExpandUDuration, overflow 0ms $commentExpandUDuration;
+    -moz-transition: height $commentExpandUDuration, visibility $commentExpandUDuration;
+    -o-transition: height $commentExpandUDuration, visibility $commentExpandUDuration;
+    -webkit-transition: height $commentExpandUDuration, visibility $commentExpandUDuration;
+    -ms-transition: height $commentExpandUDuration, visibility $commentExpandUDuration;
+    overflow: hidden;
+    height: 0;
+    position: relative;
+    width: 660px;
+
+    .line {
+      border-top: 1px solid #d8d7d7;
+      width: 100%;
+      margin: 0;
+    }
+
+    .commentList {
+      width: 100%;
+      display: grid;
+      margin-top: 20px;
+      grid-template-columns: repeat(auto-fill, 300px);
+      grid-auto-rows: 2px;
+      grid-column-gap: 23px;
+      grid-row-gap: 3px;
+
+      .comment {
+
+        .commentContent {
+          padding: 23px;
+          width: 252px;
+          font-weight: 400;
+          font-size: 13px;
+          line-height: 15px;
+          color:black;
+          border: 1px solid rgba(0, 0, 0, 0.15);
+          box-shadow: 0 2px 2px rgba(0, 0, 0, 0.10);
+
+          .commentDate {
+            text-align: right;
+            padding-top:10px;
+            color: #00000066;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 13px;
+          }
+        }
+      }
+    }
+
+  }
+
+  .commentBoxVisible {
+    height: 300px;
+    overflow-y: auto;
+    visibility: visible;
+  }
+}

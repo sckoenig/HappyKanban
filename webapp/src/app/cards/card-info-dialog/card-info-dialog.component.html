@@ -1,0 +1,41 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="outerFrame">
+  <div tabindex="0" class="hoverButOnWhite close" (keyup.enter)="close()" [mat-dialog-close]="undefined" mat-ripple
+       role="button">
+    <img class="cross" src="assets/closeIcon.svg" alt="close">
+  </div>
+  <div *ngIf="boardAccessService.ownRole.role != 'VIEWER'" tabindex="0" class="hoverButOnWhite editCardBut"
+       (keyup.enter)="edit()" (click)="edit()" mat-ripple role="button">
+    <img class="cross" src="assets/editPen.svg" alt="edit">
+  </div>
+  <div class="frame">
+    <div class="title">
+      {{data.title}}
+    </div>
+
+    <div class="cardFrame">
+
+      <div class="cardInfoContent">
+        <div [innerText]="data.description"></div>
+      </div>
+      <div class="numericProperties">
+        <span class="propertyName">Priority:</span><span class="propertyValue">{{data.priority}}</span>
+        <span class="propertyName">Cost:</span><span class="propertyValue">{{data.cost}}</span>
+      </div>
+
+        <mat-chip-list aria-label="Label selection" class="labelList cardLabels removeNegativeMargin noScrollBarVisible"
+                       *ngIf='data.assignedLabels.length>0'>
+          <mat-chip class="label biggerLabel"
+                    [ngStyle]="{backgroundColor: labelFromId[label].color, color:labelFromId[label].textColor}"
+                    *ngFor="let label of data.assignedLabels"> {{labelFromId[label].name}} </mat-chip>
+        </mat-chip-list>
+
+    </div>
+    <div class="infoRow">
+      <span i18n>created: </span>{{data.created}}<span class="updatedInfo" i18n>updated:
+    </span>{{data.updated}}
+      <div class="assignedInfo"><span *ngIf="assignedAccount" class="centerInRow" i18n> Assigned to:
+      <img class="userImg" [matTooltip]="assignedAccount.name + '&nbsp;' + assignedAccount.surname"
+           [src]="assignedAccount.profilePicture" alt="profile picture"></span></div>
+    </div>
+  </div>
+</div>

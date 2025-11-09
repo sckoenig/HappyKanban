@@ -1,0 +1,51 @@
+@use 'src/styles' as mainStyle;
+@use 'src/app/boards/board/board.component' as baordStyle;
+
+.component {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .contentFrame {
+    position: relative;
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 7vh 10vw 7vh 10vw;
+
+    .controlBar {
+      width: 100%;
+      margin-bottom: 40px;
+
+      .yourBoardsText {
+        font-weight: bold;
+        float: left;
+      }
+
+      .newBut {
+        font-weight: normal;
+        color: mainStyle.$textColor;
+        float: right;
+      }
+    }
+    .boardListFrame{
+      flex-grow: 1;
+
+      .boardList {
+        display: grid;
+        grid-auto-rows: min-content;
+        grid-auto-flow: dense;
+        grid-template-columns: repeat(auto-fill, baordStyle.$cardWidth);
+        height: 100%;
+        justify-content: space-between;
+        overflow-y: auto;
+        width: 100%;
+        grid-column-gap: 20px;
+        grid-row-gap: 50px;
+      }
+    }
+  }
+}
+

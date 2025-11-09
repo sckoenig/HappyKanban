@@ -1,0 +1,68 @@
+<div *ngIf="currentUser && board" class="component">
+  <app-nav-bar [backButton]="true" [navTitle]="board.title">
+    <div class="navPopupTrigger moodBut centerInRow" tabindex="0">
+      <img alt="Logo for mood" class="moodIcon" src="assets/smilie_green.svg" i18n><span class="moodTitle">Mood</span>
+      <div id="moodPopup" class="navPopup">
+        <div tabindex="0" i18n (keyup.enter)="openMoodBoard()" (click)="openMoodBoard()">Moodboard</div>
+        <div tabindex="0" i18n (keyup.enter)="voteMood()" (click)="voteMood()">Document mood</div>
+      </div>
+    </div>
+    <div class="memberIconsRow" *ngIf='boardAccessService.members$ | async ; let members;'>
+      <div *ngFor="let member of members | slice:0:5; let i = index, let last=last">
+        <img class="userImg" alt="profile picture" [src]="member.account.profilePicture">
+      </div>
+      <div *ngIf="members.length>5"  class="lastCircle">
+        <p>+{{ members.length - 5}}</p>
+      </div>
+    </div>
+  </app-nav-bar>
+  <div class="controlBarFrame">
+    <div class="controlBar">
+      <button *ngIf="boardAccessService.ownRole.role == 'ADMIN'" tabindex="0" class="menuBut"
+              (keyup.enter)="editBoard(board)" (click)="editBoard(board)" mat-button>
+        <img alt="Member Icon" class="menuIcon" src="assets/settingsIcon.svg"><span i18n>Settings</span>
+      </button>
+      <button tabindex="0" class="menuBut" (keyup.enter)="openMemberDialog()" (click)="openMemberDialog()" mat-button>
+        <img alt="Member Icon" class="menuIcon" src="assets/MemberIcon.svg"><span i18n>Members</span>
+      </button>
+      <button *ngIf="boardAccessService.ownRole.role == 'ADMIN'" tabindex="0" class="menuBut" (keyup.enter)="openLabelDialog()" (click)="openLabelDialog()" mat-button>
+        <img alt="Label Icon" class="menuIcon" src="assets/labelsIcon.svg"><span i18n>Labels</span>
+      </button>
+      <div class="floatRight">
+        <button *ngIf="boardAccessService.ownRole.role == 'ADMIN'" class="colBut" (click)="createColumn()"
+              mat-button>
+          <img alt="+" class="plusIcon" src="assets/plus.svg"><span i18n>New column</span>
+        </button>
+        <button class="colBut" (click)="showFilter()" mat-button>
+          <img alt="Update" class="plusIcon" src="assets/filterIcon.svg"><span i18n>Filter</span>
+        </button>
+        <div class="inlineBlock">
+          <div class="centerInRow">
+            <mat-form-field class="smallHappyKanbanSelect menuRowSelect sortingSelect" appearance="outline">
+              <mat-select *ngIf="currentBoardState" (ngModelChange)="applySortingType($event)" [ngModel]="currentBoardState.sortingType">
+                <mat-option *ngFor="let sorting of sortingTypeValues" [value]="sorting.value">
+                  {{sorting.viewValue}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <button mat-icon-button matTooltip="Toggle sorting direction" class="sortingDirectionButton colBut" (click)="toggleSortingDirection()">
+              <img *ngIf="currentBoardState" src="assets/sortIcon.svg"
+                   [ngClass]="{descending:currentBoardState.sortingDirection == 'DESCENDING'}"
+                   class="menuIcon" [attr.aria-label]="currentBoardState?.sortingDirection || ''" alt="Sorting direction">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contentFrame">
+    <div class="columnRow" (cdkDropListDropped)="dropColumn($event)" cdkDropListOrientation="horizontal"
+         cdkDropList [cdkDropListDisabled]="!moveColumnPredicate()" *ngIf="columnsList" cdkDropListGroup>
+      <app-column cdkDrag class="column" *ngFor="let column of columnsList; trackBy: trackColumns"
+                  [data]="column" [board]="board" [collapsed]="collapsedColumns[column.id]"
+                  (toggleCollapsed)="toggleCollapsed(column)" (edit)="editColumn(column)"></app-column>
+    </div>
+    <app-app-footer></app-app-footer>
+  </div>
+</div>
+

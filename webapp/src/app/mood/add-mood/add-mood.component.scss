@@ -1,0 +1,61 @@
+@import "src/dialog-styles";
+
+.content{
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: flex-start;
+  margin-left:45px;
+  margin-right:45px;
+}
+
+.ratingCircle {
+  margin-right: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.showSelected{
+  background-color: #ABB582;
+  color: white;
+}
+
+.ratingSelectionBar{
+  display: flex;
+  margin-top:20px;
+  margin-bottom:20px;
+  .ratingCircle:last-of-type{
+    margin-right: 0;
+  }
+}
+
+.actionButRow{
+  width:100%;
+  padding-left: 0;
+}
+
+.moodInputBox{
+  width:100%;
+}
+
+.moodCommentBox{
+  width:100%;
+}
+
+.moodCommentTextArea{
+  height: 140px;
+  resize: none;
+}
+
+.actionButRow{
+  margin-right: 70px;
+}
+

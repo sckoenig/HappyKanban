@@ -1,0 +1,27 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame flex-box">
+  <div class="centerInRow">
+    <img class="icon" alt="labels" src="assets/labelsIcon.svg">
+    <span class="title" i18n>Labels</span>
+    <div class="hoverButOnWhite close" autofocus="autofocus" tabindex="0" (keyup.enter)="close()" [mat-dialog-close]="undefined"
+         mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="innerFrame">
+    <div class="controlRow centerInRow">
+      <span class="canBeAppliedInfo" i18n>Labels can be applied to cards and used for filtering.</span>
+      <button tabindex="0" mat-flat-button color="primary" class="primaryButtonStyle
+        dialogBut newBut floatRight" (click)="createNewLabel()">
+        <img alt="+" class="plusIcon" src="assets/plus_white.svg"><span i18n>New</span>
+      </button>
+    </div>
+    <hr class="line">
+    <div class="chipList">
+      <mat-chip-list class="removeNegativeMargin" aria-label="Label selection">
+        <mat-chip class="label biggerLabel labelCursor" (keyup.enter)="editLabel(label)"
+                  (click)="editLabel(label)" [ngStyle]="{backgroundColor: label.color, color:label.textColor}"
+                  *ngFor="let label of labelService.labels$ | async"> {{label.name}} </mat-chip>
+      </mat-chip-list>
+    </div>
+  </div>
+</div>

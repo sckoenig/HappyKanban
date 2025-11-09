@@ -1,0 +1,33 @@
+<div class="viewport">
+  <div class="innerView mat-elevation-z2">
+    <img alt="StockImage" class="stockImage " src="../../../assets/Login_Stockphoto.jpg">
+    <div class="inlineBlock rightColumn">
+      <div>
+        <img alt="Happy Kanban logo" class="block fullWidth" src="../../../assets/Logo_Happy_Kanban_green.png">
+        <form [formGroup]="loginGroup" (ngSubmit)="onLoginRequest()">
+          <mat-form-field class="fullWidth block" appearance="outline">
+            <mat-label i18n>E-Mail Address</mat-label>
+            <input autocomplete="email" type="email" formControlName="email" i18n-placeholder matInput
+                   placeholder="Enter your E-Mail address">
+            <mat-error *ngIf="userEmail?.hasError('required')" i18n>E-Mail is required</mat-error>
+            <mat-error *ngIf="userEmail?.hasError('email')" i18n>Not a valid email address</mat-error>
+          </mat-form-field>
+          <mat-form-field class="fullWidth block" appearance="outline">
+            <mat-label i18n>Password</mat-label>
+            <input autocomplete="current-password"  type="password" formControlName="password" matInput>
+            <mat-error *ngIf="userPassword?.hasError('required')" i18n>Password is required</mat-error>
+          </mat-form-field>
+          <div class="confirmButFrame">
+            <button i18n class="fullWidth primaryButtonStyle confirmBut block" color="primary" type="submit" mat-flat-button>Login</button>
+            <mat-error *ngIf="wrongCredentials" i18n>Password or email is incorrect</mat-error>
+            <div *ngIf="!wrongCredentials" class="errorSpaceHolder"></div>
+          </div>
+          <a routerLink="/forgot-password" [state]="{data:{mail:userEmail?.value}}" class="styledLink fullWidth block linkPadding">Forgot your password?</a>
+          <a [queryParams]="queryParamReturnToObject" [state]="{data:{mail:userEmail?.value}}" class="styledLink fullWidth block" routerLink="/register" i18n>Not registered yet? Create an account.</a>
+        </form>
+      </div>
+    </div>
+  </div>
+  <app-app-footer></app-app-footer>
+</div>
+

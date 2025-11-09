@@ -1,0 +1,21 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="contentFrame">
+    <div class="centerInRow">
+      <span class="title">{{data.title}}</span>
+      <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+        <img class="cross" src="../../../assets/closeIcon.svg" alt="close">
+      </div>
+    </div>
+    <div *ngIf="data.content != undefined" class="contentRow">
+      <span>{{data.content}}</span>
+    </div>
+  </div>
+  <div class="actionButRow">
+    <div class="rightButtons">
+      <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+              [mat-dialog-close]="false" mat-stroked-button>{{data.no}}</button>
+      <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+              [mat-dialog-close]="true"  mat-flat-button>{{data.yes}}</button>
+    </div>
+  </div>
+</div>

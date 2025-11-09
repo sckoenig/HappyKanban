@@ -1,0 +1,237 @@
+.block {
+  display: block;
+}
+
+.inlineBlock {
+  display: inline-block;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.floatRight {
+  float: right;
+}
+
+.floatLeft {
+  float: left;
+}
+
+.hoverBut {
+  border-radius: 3px;
+}
+
+.hoverBut:hover {
+  cursor: pointer;
+  background: #E9E7E7 !important;
+
+  img {
+    background: #E9E7E7 !important;
+  }
+}
+
+.hoverButOnWhite {
+  border-radius: 3px;
+}
+
+.hoverButOnWhite:hover {
+  cursor: pointer;
+  background: #F2F2F2 !important;
+
+  img {
+    background: #F2F2F2 !important;
+  }
+}
+
+.plusSymbol {
+  position: relative;
+  margin-left: 12px;
+}
+
+.plusSymbol:before {
+  content: "+ ";
+  position: absolute;
+  font-weight: 300;
+  padding-right: 7px;
+  margin-top: 2px;
+  font-family: 'Abel', serif;
+  font-size: 24px;
+  right: 100%;
+  line-height: 17px;
+}
+
+.plusIcon {
+  width: 15px;
+  padding-right: 6px;
+  margin-bottom: 1px;
+}
+
+.oneLine {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+.profilePictureInDropDown {
+  margin-right: 10px;
+  object-fit: cover;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+}
+
+.rightElements {
+  display: flex;
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+
+.centerInRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.line {
+  border-top: 1px solid #d8d7d7;
+  width: 100%;
+  margin: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.centerInRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+
+.navPopup {
+  z-index: 100;
+  position: absolute;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  left: 0;
+  top: 100%;
+  display: none;
+  background: #FFFFFF;
+  //box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 3px 3px 3px 3px;
+
+
+  > div {
+    white-space: nowrap;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 13px;
+    padding: 10px 14px;
+    color: #303030;
+    background: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+
+  div:hover {
+    background: #F1F1F1 !important;
+  }
+
+  > div:first-child {
+    border-radius: 2px 2px 0 0;
+  }
+
+  > div:last-child {
+    border-radius: 0 0 3px 3px;
+  }
+}
+
+.navPopupTrigger:focus {
+  .navPopup {
+    display: block;
+  }
+}
+
+.navPopupTrigger:focus-within {
+  .navPopup {
+    display: block;
+  }
+}
+
+.navPopupTrigger:hover {
+  cursor: pointer;
+
+  .navPopup {
+    display: block;
+  }
+}
+
+
+.noScrollBarVisible::-webkit-scrollbar {
+  display: none;
+}
+
+.noScrollBarVisible {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.labelIcon {
+  display: inline-block;
+  width: 30px;
+  height: 15px;
+  border-radius: 5px;
+  margin-right: 10px;
+  margin-left: 3px;
+  transform: translate(0px, 3px);
+}
+
+.singleLineChipList {
+  height: 70px;
+  ::-webkit-scrollbar {
+    height: 0;
+    width: 0;
+  }
+
+  div.mat-chip-list-wrapper {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+
+    .mat-chip {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--white);
+    }
+  }
+
+  .mat-chip-list {
+    //margin-left: 20px;
+  }
+
+  .mat-chip.mat-standard-chip .mat-chip-remove {
+    color: var(--white);
+  }
+}
+.singleLineChipListOnCardWidth {
+  div.mat-chip-list-wrapper {
+    width: 300px;
+  }
+}
+
+.limitChipListHeightTo138{
+  .mat-chip-list-wrapper {
+    max-height: 138px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.removeNegativeMargin {
+  .mat-chip-list-wrapper {
+    margin: 0;
+  }
+}

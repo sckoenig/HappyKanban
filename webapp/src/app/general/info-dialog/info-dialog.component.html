@@ -1,0 +1,12 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="smilie_grey" src="../../../assets/smilie_grey.svg">
+    <span class="title">{{data.title}}</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="../../../assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="contentRow">
+      <span class="value">{{data.value}}</span>
+  </div>
+</div>

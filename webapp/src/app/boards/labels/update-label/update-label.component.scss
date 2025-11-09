@@ -1,0 +1,17 @@
+@import 'src/dialog-styles';
+
+.colorSelection {
+  width: 82px;
+  margin-left: 16px;
+}
+
+.colorPicker{
+  margin: 0 4px 15px 19px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  height: 40px;
+  position: relative;
+  width: 40px;
+}
+

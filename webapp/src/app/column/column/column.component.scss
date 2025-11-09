@@ -1,0 +1,139 @@
+$collapseDurationPart1: 0.5s;
+$collapseDurationPart1Faster: 0.4s;
+$collapseDurationPart2: 0.4s;
+
+.columnFrame {
+  display: inline-block;
+  width: 390px;
+  transition: width $collapseDurationPart1 ease-in-out $collapseDurationPart2;
+
+  .cardPanelFrame {
+    width: 100%;
+    padding-bottom: 10px;
+    transition: opacity $collapseDurationPart1 ease-in-out $collapseDurationPart2;
+    position: relative;
+
+    .cardDropTarget {
+      z-index: -1;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+    }
+
+    .cdk-drop-list-receiving.cardDropTarget{
+      z-index: 0;
+    }
+
+    .cardDropTarget.cdk-drop-list-dragging + .cardPanel {
+      border: 1px dashed #898887;
+    }
+
+    .cardPanel {
+      margin-top: 14px;
+      min-height: 400px;
+
+      .cdk-drag-placeholder {
+        opacity: 0;
+      }
+
+      app-card {
+        display: block;
+      }
+
+      app-card:not(:first-child) {
+        margin-top: 17px;
+      }
+    }
+  }
+
+  .controlRow {
+    height: 24px;
+    overflow: hidden;
+    position: relative;
+
+    .title {
+      height: 18px;
+      width: 290px;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 18px;
+      padding-top: 3px;
+      color: #000000;
+    }
+
+    .hoverBut {
+      display: inline-block;
+      margin-left: 8px;
+      width: 20px;
+      height: 20px;
+      padding: 2px;
+
+      img {
+        width: 20px;
+      }
+      .floatRight{
+        position: absolute;
+        right: 0;
+      }
+    }
+  }
+  .verticalTitle {
+    transition: height $collapseDurationPart2 ease-in-out;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    height: 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.4);
+    margin-top: 15px;
+    line-height: 26px;
+  }
+}
+.hideOnCollapse{
+  transition: width $collapseDurationPart1 ease-in-out $collapseDurationPart2;
+}
+
+.hideOnCollapseTitle{
+    transition: all $collapseDurationPart1 ease-in-out $collapseDurationPart2;
+
+}
+
+.collapseBut {
+  transition: all 0.1s linear;
+}
+.collapsed {
+  .hideOnCollapse, .hideOnCollapseTitle {
+    transition: all $collapseDurationPart1 ease-in-out !important;
+    visibility: hidden;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .title {
+    transition: all $collapseDurationPart1Faster ease-in-out !important;
+  }
+  .collapseBut {
+    transform: rotate(180deg);
+  }
+  .verticalTitle {
+    transition: height $collapseDurationPart2 ease-in-out $collapseDurationPart1 !important;
+    height: 290px !important;
+  }
+  .cardPanelFrame {
+    transition: all $collapseDurationPart1 ease-in-out !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+}
+.collapsed.columnFrame {
+  transition: width $collapseDurationPart1 ease-in-out;
+  width: 25px;
+}
+.displayNone {
+  display: none;
+}
+

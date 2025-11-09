@@ -1,0 +1,13 @@
+<app-simple-input-dialog [data]="inputDialogData">
+  <div next-to-input>
+    <div #colorPicker class="colorPicker" [ngStyle]="{backgroundColor:data.out.color}" (click)="showColorPicker()">
+  </div>
+  </div>
+  <div below-input *ngIf="data.isEdit" class="centerInRow actionButRow">
+    <div (keyup.enter)="delete()" tabindex="0" mat-ripple class="deleteBut hoverButOnWhite" role="button"
+         (click)="delete()">
+      <img src="assets/deleteIcon.svg" width="28" alt="delete">
+      <span i18n class="buttonLabel">delete label</span>
+    </div>
+  </div>
+</app-simple-input-dialog>

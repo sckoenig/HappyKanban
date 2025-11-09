@@ -1,0 +1,11 @@
+<app-simple-input-dialog [data]="data">
+  <mat-form-field class="roleSelection happyKanbanSelect" appearance="outline" next-to-input>
+    <mat-label i18n>Role</mat-label>
+    <mat-select  class="roleSelectionSelect"
+                [(ngModel)]="out.role">
+      <mat-option *ngFor="let role of roleValues" [value]="role.role">
+        {{role.text}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</app-simple-input-dialog>

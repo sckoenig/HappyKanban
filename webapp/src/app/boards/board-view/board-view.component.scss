@@ -1,0 +1,154 @@
+@use 'src/styles' as mainStyle;
+
+.component {
+  position: relative;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  flex-direction: column;
+
+  .hoverBut:hover {
+    background: #EEECEB !important;
+  }
+  .moodTitle{
+    font-weight: normal;
+    font-size: medium;
+    //font-family: "Klee One", serif;
+  }
+  .moodBut {
+    position: relative;
+    padding: 4px 14px;
+    color: rgba(0, 0, 0, 0.5);
+
+    .moodIcon {
+      width: 27px;
+      margin-right: 8px;
+      padding-bottom: 2px;
+    }
+
+  }
+
+  .memberIconsRow{
+    display: grid;
+    justify-content: center;
+    width:auto;
+    max-width: 200px;
+    margin-right: 20px;
+    margin-left: 10px;
+    grid-template-columns: repeat(auto-fit,  30px);
+  }
+
+  .lastCircle{
+    position: relative;
+    color: white;
+    font-size: medium;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #ABB582;
+    width: 45px;
+    height: 45px;
+
+    p{
+      margin:0;
+    }
+  }
+
+  .controlBarFrame {
+    padding: 0 60px;
+    margin-top: 8px;
+
+    .controlBar {
+      width: 100%;
+
+      .butFrame{
+        display: inline-block;
+      }
+
+      .colBut {
+         font-weight: normal;
+         color: mainStyle.$textColor;
+       }
+
+      .menuBut {
+        float: left;
+        font-weight: normal;
+        color: mainStyle.$textColor;
+        .menuIcon{
+          width:25px;
+          padding-right:6px;
+          margin-bottom: 1px;
+        }
+      }
+
+
+      .actionBut {
+        position: relative;
+        font-weight: 400;
+        font-size: 13px;
+        line-height: 16px;
+        padding: 4px 9px;
+        color: rgba(0, 0, 0, 0.5);
+
+        img {
+          width: 25px;
+          margin-right: 10px;
+        }
+
+      }
+      .memberBut {
+        width:113px;
+      }
+
+      .sortingSelect {
+        width: 97px;
+        margin-right: -1px;
+        margin-left: 17px;
+      }
+
+      .sortingDirectionButton {
+        width: 38px;
+        height: 37.25px;
+        border: 1px solid rgba(0, 0, 0, 0.5);
+        border-radius: 0 5px 5px 0;
+        img {
+          width: 25px;
+          margin-bottom: 5px;
+        }
+        img.descending {
+          transform: rotateX(180deg);
+        }
+      }
+    }
+  }
+
+
+  .contentFrame {
+    position: relative;
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 77px 8px 77px;
+
+    .columnRow {
+      display: flex;
+      position: relative;
+      flex-grow: 1;
+      height: 0;
+      white-space: nowrap;
+      overflow: auto;
+
+      .column:not(:first-child) {
+        margin-left: 50px;
+      }
+      .cdk-drag-placeholder {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+
+

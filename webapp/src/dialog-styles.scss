@@ -1,0 +1,103 @@
+$smallButHeight: 40px;
+
+.frame {
+  position: relative;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.controlRow{
+  justify-content: space-between;
+}
+
+.icon {
+  margin-left: 5px;
+  margin-right: 8px;
+  margin-bottom: 3px;
+  width: 35px;
+}
+
+.cross {
+  width: 100%;
+}
+
+.title {
+  font-size: large;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.dialogBut {
+  margin-left: 19px;
+  width: 115px;
+  height: 45px;
+}
+.inputBox{
+  margin-top: 16px;
+}
+.inputRow {
+  padding-right: 11px;
+
+  button {
+    margin-bottom: 17px;
+  }
+  margin-top: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-items: center;
+}
+
+.input {
+  color: black;
+  width: 338px;
+  margin-left: 10px;
+}
+
+.actionButRow {
+  margin-top: 12px;
+  padding-left: 8px;
+
+  .dialogBut {
+    height: $smallButHeight;
+  }
+
+  .deleteBut {
+    color: #999999;
+    padding: 7px 10px 7px 0;
+    margin-left: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    .deleteIcon {
+      width: 50%;
+    }
+
+    .buttonLabel {
+      color: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.rightButtons {
+  display:flex;
+  flex-grow: 1;
+  justify-content: flex-end;
+  margin-right:18px;
+}
+
+.close {
+  position: absolute;
+  padding: 2px;
+  width: 22px;
+  height: 22px;
+  top: -8px;
+  right: -8px;
+}
+
+.textAreaInnerHint {
+  position: relative;
+  top: 5px;
+}
+
+
+

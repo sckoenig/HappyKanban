@@ -1,0 +1,19 @@
+.label {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 12px;
+
+  min-height: 19px;
+  border-radius: 5px;
+}
+
+.biggerLabel {
+  font-size: 13px;
+  min-height: 22px;
+  line-height: 18px;
+  border-radius: 6px;
+}
+
+.labelCursor{
+  cursor: pointer;
+}

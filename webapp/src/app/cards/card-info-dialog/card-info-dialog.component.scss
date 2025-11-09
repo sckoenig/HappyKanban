@@ -1,0 +1,100 @@
+@import 'src/dialog-styles';
+@import "src/label-style";
+
+.outerFrame {
+  position: relative;
+
+  .cardFrame{
+    display: flex;
+    gap: 25px;
+    flex-direction: column;
+    max-height: 80vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    .numericProperties{
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      align-items: flex-start;
+      color: black;
+    }
+
+    .propertyName{
+      font-weight: bold;
+      font-size: 13px;
+      line-height: 16px;
+      margin-right: 15px;
+    }
+    .propertyValue {
+      font-weight: 300;
+      font-size: 13px;
+      margin-right: 30px;
+      line-height: 16px;
+    }
+
+  }
+
+  .editCardBut {
+    position: absolute;
+    cursor: pointer;
+    padding:2px;
+    width: 22px;
+    height: 22px;
+    top: -26px;
+    right: 18px;
+  }
+
+  .close {
+    cursor: pointer;
+    top: -26px;
+  }
+
+  .frame {
+    width: 565px;
+    margin: 20px;
+    flex-direction: column;
+    display: flex;
+
+    .title {
+      font-size: x-large;
+      color: black;
+    }
+
+    .cardInfoContent {
+      margin-top: 20px;
+      flex-grow: 1;
+      color: black;
+      line-height: 20px;
+
+
+    }
+
+    .infoRow {
+      height: 40px;
+      line-height: 40px;
+      margin-top: 15px;
+
+      .updatedInfo {
+        margin-left: 30px;
+      }
+      .assignedInfo {
+        display: inline-block;
+        margin-left: 30px;
+      }
+      .userImg {
+        margin-left: 8px;
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+      }
+    }
+  }
+  .cardLabels {
+    margin-left: -5px;
+  }
+  .mat-chip.mat-standard-chip::after{
+    background-color: transparent !important;
+  }
+}
+

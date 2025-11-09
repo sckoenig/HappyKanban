@@ -1,0 +1,39 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="settings" src="assets/smilie_grey.svg">
+    <span class="title" i18n>Document your mood today</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="content">
+    <div class="ratingSelectionBar">
+    <span *ngFor="let rating of ratings" class="ratingCircle" [attr.aria-selected]="selectedMood==rating"
+          (click)="selectMood(rating)"
+          (keyup.enter)="selectMood(rating)" tabindex="0"
+          [ngClass]="{showSelected:selectedMood==rating}">{{rating}}</span>
+    </div>
+    <div class="moodInputBox">
+      <mat-form-field floatLabel="always" class="moodCommentBox" appearance="outline">
+        <mat-label i18n>Comment</mat-label>
+        <textarea maxlength="15000" class="moodCommentTextArea" i18n-placeholder placeholder="Add a comment &hellip;"
+                  role="textbox" tabindex="0" matInput [(ngModel)]="comment">
+      </textarea>
+        <span class="textAreaInnerHint"
+              *ngIf="15000 - comment.length < 1000">Remaining characters: {{15000 - comment.length}}/15000</span>
+      </mat-form-field>
+    </div>
+    <div class="centerInRow actionButRow">
+      <div class="rightElements">
+        <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+                [mat-dialog-close]="undefined" mat-stroked-button i18n>cancel
+        </button>
+        <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+                mat-flat-button i18n [disabled]="!selectedMood"
+                [mat-dialog-close]="{mood: selectedMood, comment: comment}">save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

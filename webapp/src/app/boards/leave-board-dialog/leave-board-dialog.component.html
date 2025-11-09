@@ -1,0 +1,40 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="contentFrame">
+    <div class="centerInRow">
+      <span class="title">Are you sure you want to leave this board?</span>
+      <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+        <img class="cross" src="../../../assets/closeIcon.svg" alt="close">
+      </div>
+    </div>
+    <div *ngIf="lastAdmin && !lastMember" class="contentRow">
+      <span>You are the only admin of this board. Please select
+        another board member as admin before you leave. </span>
+      <div>
+        <mat-form-field class="happyKanbanSelect newAdmin"  appearance="outline">
+          <mat-label>New admin</mat-label>
+          <mat-select [(ngModel)]="newAdmin" required>
+            <mat-option *ngFor="let member of otherMembers" [value]="member.account">
+              <div class="centerInRow">
+                <img class="profilePictureInDropDown" [src]= "member.account.profilePicture" alt="profilePicture">
+                {{ member.account.name }}
+                {{ member.account.surname }}
+              </div>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div *ngIf="lastMember" class="contentRow">
+      <span>You are the only member of this board.
+        If you leave the board, the board will be deleted and cannot be restored.</span>
+    </div>
+  </div>
+  <div class="actionButRow">
+    <div class="rightButtons">
+      <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+              [mat-dialog-close]="false" mat-stroked-button>cancel</button>
+      <button [disabled]="lastAdmin && !lastMember && !newAdmin" class="primaryButtonStyle dialogBut actionBut" color="primary"
+              (click)="leave()"  mat-flat-button>leave</button>
+    </div>
+  </div>
+</div>

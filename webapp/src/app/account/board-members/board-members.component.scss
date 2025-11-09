@@ -1,0 +1,77 @@
+@import "src/dialog-styles";
+
+.memberDialog {
+  .innerFrame {
+    padding: 11px 52px 52px 52px;
+  }
+
+  .line {
+    margin: 8px 0 20px 0;
+  }
+
+  .dialogBut {
+    border-radius: 3px;
+    margin-left: 0;
+    height: 31px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .memberList{
+    overflow-y: auto;
+    max-height: 350px;
+  }
+  .inviteBut {
+    width: 107px;
+  }
+  .inviteText{
+    padding-right:5px;
+  }
+
+  .roleSelection {
+    width: 90px;
+  }
+
+  .userImg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .roleText{
+    text-align: left;
+    color: rgba(0, 0, 0, 0.3);
+  }
+
+  .name {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 17px;
+    color: #000000;
+  }
+
+  .email {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .imageCol{
+    width: 82px;
+    text-align: left;
+  }
+  .nameCol{
+    width: 203px;
+  }
+
+  .removeBut{
+    width: 86px;
+    margin-left: 6px;
+  }
+
+  .roleCol{
+    width: 107px;
+    text-align: left;
+  }
+}

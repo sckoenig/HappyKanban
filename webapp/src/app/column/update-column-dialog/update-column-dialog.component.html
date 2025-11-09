@@ -1,0 +1,24 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="settings" src="assets/settingsIcon.svg">
+    <span class="title" i18n>Update column</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="inputRow">
+    <mat-form-field class="input" appearance="outline">
+      <mat-label>Title</mat-label>
+      <input  (keyup)="validateValue()" role="textbox" tabindex="0" [(ngModel)]="title" matInput>
+    </mat-form-field>
+    <button [disabled]="!allowTitle" i18n class="primaryButtonStyle dialogBut" color="primary"
+            [mat-dialog-close]="title" mat-flat-button>Save</button>
+  </div>
+  <div class="centerInRow actionButRow">
+    <div (keyup.enter)="delete()" tabindex="0" mat-ripple class="deleteBut hoverButOnWhite" role="button"
+         (click)="delete()" >
+      <img src="assets/deleteIcon.svg" width="28" alt="delete">
+      <span i18n class="buttonLabel">delete column</span>
+    </div>
+  </div>
+</div>

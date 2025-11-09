@@ -1,0 +1,61 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="settings" src="assets/smilie_grey.svg">
+    <span class="title" i18n>Mood board</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="innerFrame">
+    <div>
+      <table class="headerTable" aria-describedby="Info row">
+        <tr>
+          <th class="black" i18n>total votes</th>
+          <th class="black" i18n>average mood</th>
+          <th class="gray" i18n>mood course</th>
+          <th class="gray" i18n>comments</th>
+        </tr>
+        <tr *ngIf="data">
+          <td class="black withPadding">{{data.voteCount}}</td>
+          <td class="black withPadding ">{{data.average}}</td>
+          <td class="gray withPadding"><img class="arrow" *ngIf="data.moodChangeDirection != 'no change'"
+                   [alt]="data.moodChangeDirection" [ngClass]="{down: data.moodChangeDirection == 'decrease'}"
+                   src="assets/upArrow.svg">{{data.moodCourse}}%</td>
+          <td class="gray withPadding">{{data.comments.length}}</td>
+        </tr>
+      </table>
+    </div>
+    <div class="chartFrame">
+      <div class="chart" *ngIf="graphOptions" echarts [options]="graphOptions"></div>
+    </div>
+    <div class="centerInRow">
+      <div class="centerInRow commentCollapsable" tabindex="0" (keyup.enter)="showComments=!showComments"
+           (click)="showComments=!showComments">
+        View Comments&nbsp;<img class="hoverButOnWhite" [ngClass]="{collapsed: !showComments}"
+                          alt="collapse" src="assets/collapse2.svg"></div>
+      <div class="rightButtons dateInput">
+        <mat-form-field appearance="fill">
+          <mat-label>Enter a date range</mat-label>
+          <mat-date-range-input [rangePicker]="picker">
+            <input matStartDate [(ngModel)]="startDate" placeholder="Start date">
+            <input matEndDate (dateChange)="dateChanged()" [(ngModel)]="endDate" placeholder="End date">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+      </div>
+    </div>
+    <div *ngIf="data" class="commentBox" [ngClass]="{commentBoxVisible: showComments}">
+      <div class="commentList" [ngClass]="{withScrollAndChrome: isChrome}">
+        <div class="comment" *ngFor="let comment of data.comments">
+          <div class="commentContent">
+            <div>
+              <div [innerText]="comment.text"></div>
+              <div class="commentDate">posted on {{comment.date}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+.nav {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 14px 32px;
+
+  .userName {
+    white-space: nowrap;
+    font-weight: bolder;
+    font-size: medium;
+    font-family: "Klee One", serif;
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+    width: 150px;
+  }
+
+  .centerTitle {
+    font-size: 1.5em;
+    line-height: 1.5em;
+    font-weight: bold;
+    font-family: "Klee One", serif;
+    flex-grow: 1;
+    text-align: center;
+  }
+  .userInfoBut{
+    position: relative;
+  }
+}
+
+.navLineBox {
+  padding: 0 32px;
+
+}
+.backBut {
+  width: 25px;
+  margin: 4px;
+}
+
+.centerTitleRow2 {
+  width: 100%;
+  display: none;
+}
+
+@media screen and (max-width: 740px) {
+  .nav{
+    flex-wrap: wrap;
+  }
+  .centerTitleRow2 {
+    display: block;
+  }
+  .centerTitleRow1 {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 471px) {
+  .nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .navLineBox {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

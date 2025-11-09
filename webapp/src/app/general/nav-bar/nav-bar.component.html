@@ -1,0 +1,21 @@
+<div class="nav" *ngIf="currentUser">
+  <img tabindex="0" *ngIf="backButton" src="assets/backButton.svg"
+       (keyup.enter)="back()"
+       (click)="back()" alt="back" class="hoverBut backBut">
+  <div class="navPopupTrigger userInfoBut centerInRow" tabindex="0">
+    <img class="userImg" alt="profilePicture" [src]="currentUser.profilePicture">
+    <div id="userInfoPopup" class="navPopup">
+      <div tabindex="0" i18n (keyup.enter)="updateUserInfo()" (click)="updateUserInfo()">Update profile</div>
+      <div tabindex="0" i18n (keyup.enter)="updatePassword()" (click)="updatePassword()">Change password</div>
+    </div>
+    <span class="userName">
+      {{currentUser.name}} {{currentUser.surname}}
+      </span>
+  </div>
+  <div class="centerTitle centerTitleRow1 oneLine" i18n>{{navTitle}}</div>
+  <ng-content></ng-content>
+  <div class="centerTitle centerTitleRow2" i18n>{{navTitle}}</div>
+</div>
+<div class="navLineBox">
+  <hr class="line">
+</div>

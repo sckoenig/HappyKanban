@@ -1,0 +1,55 @@
+@use 'src/styles' as mainStyle;
+@import 'src/dialog-styles';
+
+
+
+
+.avatarCol {
+  float: left;
+  display: flex;
+  flex-direction: column;
+  vertical-align: middle;
+  align-items: center;
+  height: 293px;
+  justify-content: center;
+  align-content: center;
+  margin-right: 45px;
+  margin-left: 15px;
+}
+
+.userImg {
+  width: 100px;
+  height: 100px;
+}
+
+.inputCol {
+  padding-right: 18px;
+  position: relative;
+  width: 340px;
+  float: left;
+}
+
+.changeProfilePicture {
+  padding:8px;
+}
+.removeImageButton{
+  position:absolute;
+  top: 0;
+  display: none;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  color: white;
+  font-size:x-large;
+  background-color:rgba(0,0,0,0.5);
+}
+
+.imageFrame{
+  position:relative;
+}
+
+.imageFrame:hover .removeImageButton{
+  display: block
+}

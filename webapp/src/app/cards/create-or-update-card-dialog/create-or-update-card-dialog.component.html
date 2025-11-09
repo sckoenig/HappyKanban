@@ -1,0 +1,97 @@
+<div cdkTrapFocus cdkTrapFocusAutoCapture class="frame">
+  <div class="centerInRow">
+    <img class="icon" alt="settings" src="assets/settingsIcon.svg">
+    <span *ngIf="card" class="title" i18n>Update card</span>
+    <span *ngIf="!card" class="title" i18n>Create a new card</span>
+    <div class="hoverButOnWhite close" [mat-dialog-close]="undefined" mat-ripple role="button">
+      <img class="cross" src="assets/closeIcon.svg" alt="close">
+    </div>
+  </div>
+  <div class="innerFrame">
+    <div class="inputBox" *ngIf="cardDetailsForm">
+      <mat-form-field floatLabel="always" class="input titleInput" appearance="fill">
+        <mat-label i18n>Title</mat-label>
+        <input [formControl]="titleController!" class="titleInput" i18n-placeholder placeholder="Add a title &hellip;"
+               (keyup)="validateValues()"
+               role="textbox" tabindex="0" matInput>
+        <mat-error *ngIf="titleController?.hasError('required')" i18n>Title cannot be empty</mat-error>
+        <mat-error *ngIf="titleController?.hasError('maxlength')" i18n>Cannot exceed 255 characters</mat-error>
+      </mat-form-field>
+      <mat-form-field floatLabel="always" class="input descriptionField" appearance="outline">
+        <mat-label i18n>Description</mat-label>
+        <textarea maxlength="15000" class="descriptionTextArea" i18n-placeholder
+                  placeholder="Add a description &hellip;"
+                  role="textbox" tabindex="0" matInput [formControl]="descriptionController!">
+      </textarea>
+        <span class="textAreaInnerHint"
+              *ngIf="descriptionController && 15000 - descriptionController.value.length < 1000">Remaining characters: {{15000 - descriptionController.value.length}}
+          /15000</span>
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field floatLabel="always" class="input formFieldSmallHeightFix numericPropertyInput"
+                      appearance="outline">
+        <mat-label i18n>Priority</mat-label>
+        <input [formControl]="priorityController" type="number" min="0" max="2147483647"
+               role="textbox" tabindex="0" matInput>
+      </mat-form-field>
+      <mat-form-field floatLabel="always" class="input formFieldSmallHeightFix numericPropertyInput"
+                      appearance="outline">
+        <mat-label i18n>Cost</mat-label>
+        <input [formControl]="costController" type="number" min="0" max="2147483647"
+               role="textbox" tabindex="0" matInput>
+      </mat-form-field>
+        <mat-form-field class="smallHappyKanbanSelect formFieldMediumHeightFix assigneeDropDown" appearance="outline">
+          <mat-label> Assign to</mat-label>
+          <mat-select [formControl]="chosenMember">
+            <mat-option [value]="-1">Unassigned</mat-option>
+            <mat-option *ngFor="let member of assignable | async" [value]="member.id">
+              <div class="centerInRow">
+                <img class="profilePictureInDropDown " [src]="member.profilePicture" alt="profilePicture">
+                {{ member.name }}
+                {{ member.surname }}
+              </div>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+    </div>
+    <div class="dropDownRow centerInRow">
+      <mat-form-field class="labelDropdown" appearance="outline">
+        <mat-label>Add label:</mat-label>
+        <mat-select [formControl]="chosenLabels" multiple>
+          <mat-select-trigger>
+            <mat-chip-list class="limitChipListHeightTo138" style="display: inline">
+              <mat-chip class="label" *ngFor="let labelId of chosenLabels.value"
+                        [ngStyle]="{background: labelById[labelId].color, color: labelById[labelId].textColor}" [removable]="true"
+                        (removed)="onCatRemoved(labelId)" selected>
+                {{labelById[labelId].name}}
+                <mat-icon matChipRemove>cancel</mat-icon>
+              </mat-chip>
+            </mat-chip-list>
+          </mat-select-trigger>
+
+          <mat-option *ngFor="let label of labelable" [value]="label.labelId">
+            <div class="labelIcon" [ngStyle]="{background: label.color}"></div>
+            <span>{{ label.name }}</span>
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="centerInRow actionButRow">
+      <div *ngIf="card" (keyup.enter)="delete()" tabindex="0" mat-ripple class="deleteBut hoverButOnWhite" role="button"
+           (click)="delete()">
+        <img src="assets/deleteIcon.svg" width="28" alt="delete">
+        <span i18n class="buttonLabel">delete card</span>
+      </div>
+      <div class="rightElements">
+        <button class="primaryButtonStyle dialogBut actionBut" color="primary"
+                [mat-dialog-close]="false" mat-stroked-button i18n>cancel
+        </button>
+        <button [disabled]="!(cardDetailsForm?.valid ?? false)" class="primaryButtonStyle dialogBut actionBut"
+                color="primary"
+                (click)="save()" mat-flat-button i18n>save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

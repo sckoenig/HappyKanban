@@ -1,0 +1,55 @@
+@import "src/dialog-styles";
+@import "src/label-style";
+.flex-box {
+  width: 580px;
+  .innerFrame {
+    padding: 11px 40px 41px 50px;
+  }
+
+  .dialogBut {
+    border-radius: 3px;
+    height: 31px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    margin-right: 0;
+  }
+
+  .line {
+    margin: 8px 0 20px 0;
+  }
+
+  .newBut {
+    width: 107px;
+    padding-left: 0;
+    margin-right: 0;
+  }
+
+  .labelDisplay {
+    display: inline-block;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .plusIcon{
+    margin-bottom:0;
+    margin-left: 6px;
+  }
+
+  .canBeAppliedInfo {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 15px;
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .line {
+    margin-top: 14px;
+  }
+
+  .chipList {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}

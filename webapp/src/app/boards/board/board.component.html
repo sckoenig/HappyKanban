@@ -1,0 +1,7 @@
+<div tabindex="0" (keyup.enter)="sendOpenRequest()" mat-ripple [matRippleDisabled]="hoverBut" (click)="sendOpenRequest()" class="card">
+  <span class="boardTitle oneLine">{{board.title}}</span>
+  <div tabindex="0" role="button" (keyup.enter)="sendLeaveRequest($event)" (mouseenter)="hoverBut=true" (mouseleave)="hoverBut=false"
+       (click)="sendLeaveRequest($event)" mat-ripple class="boardCardBut leaveBut hoverBut">
+    <img class="butIcon" alt="leave" src="../../../assets/leaveIcon.svg">
+  </div>
+</div>

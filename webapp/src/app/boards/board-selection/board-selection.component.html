@@ -1,0 +1,22 @@
+<div *ngIf="currentUser" class="component">
+  <app-nav-bar navTitle="{{currentUser.name}}'s Workspace">
+    <img alt="logo" class="logoWidth" src="assets/Logo_Happy_Kanban_green.png">
+  </app-nav-bar>
+  <div class="contentFrame">
+    <div class="controlBar">
+      <span class="yourBoardsText" i18n>Your boards</span>
+      <button (click)="createNewBoard()" class="newBut" mat-button i18n>
+        <img alt="+" class="plusIcon" src="assets/plus.svg">New board
+      </button>
+    </div>
+    <div class="boardListFrame">
+      <div class="boardList">
+        <app-board class="cardComponent" *ngFor="let board of boardService.boards$ | async" [board]="board"
+                   (leaveRequest)="leaveBoard(board)" (openRequest)="openBoard(board)"></app-board>
+      </div>
+    </div>
+    <app-app-footer></app-app-footer>
+  </div>
+</div>
+
+
